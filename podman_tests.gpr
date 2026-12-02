@@ -1,0 +1,22 @@
+--  AI-Generated: written with Claude Code (Claude Opus 5.5)
+
+with "aunit";
+with "podman";
+
+project Podman_Tests is
+
+   for Languages use ("Ada");
+   for Source_Dirs use ("tests");
+   for Object_Dir use "obj/tests";
+   for Exec_Dir use ".";
+   for Main use ("podman_tests.adb");
+
+   package Builder is
+      for Executable ("podman_tests.adb") use "podman-tests";
+   end Builder;
+
+   package Compiler is
+      for Default_Switches ("Ada") use Podman.Compiler'Default_Switches ("Ada");
+   end Compiler;
+
+end Podman_Tests;

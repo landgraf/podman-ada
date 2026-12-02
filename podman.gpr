@@ -1,0 +1,31 @@
+--  AI-Generated: written with Claude Code (Claude Opus 5.5)
+
+with "gnatcoll_core";
+
+library project Podman is
+
+   Version := "0.1.0";
+
+   type Library_Type_Type is ("relocatable", "static");
+   Library_Type : Library_Type_Type := external ("LIBRARY_TYPE", "relocatable");
+
+   for Languages use ("Ada");
+   for Source_Dirs use ("src");
+   for Object_Dir use "obj/" & Library_Type;
+   for Library_Dir use "lib/" & Library_Type;
+   for Library_Name use "podman-ada";
+   for Library_Kind use Library_Type;
+
+   case Library_Type is
+      when "relocatable" =>
+         for Library_Version use "libpodman-ada.so." & Version;
+      when "static" =>
+         null;
+   end case;
+
+   package Compiler is
+      for Default_Switches ("Ada") use
+        ("-gnat2022", "-gnatwa", "-gnaty3abcefhiklnprtM100", "-gnata");
+   end Compiler;
+
+end Podman;
